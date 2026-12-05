@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BenefitBridge: claim the benefits you’re owed</title>
+<style>
+:root{--bg:#F7F6F2;--card:#fff;--text:#1f2421;--muted:#5d645f;--line:#dedbd2;--ac:#0F6E56;--acbg:#E1F5EE;--on:#fff;--warn:#854F0B;--warnbg:#FAEEDA;--ok:#27500A;--okbg:#EAF3DE;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141815;--card:#1d221f;--text:#eceee9;--muted:#a3aaa4;--line:#323935;--ac:#5DCAA5;--acbg:#04342C;--on:#04342C;--warn:#FAC775;--warnbg:#412402;--ok:#C0DD97;--okbg:#173404;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141815;--card:#1d221f;--text:#eceee9;--muted:#a3aaa4;--line:#323935;--ac:#5DCAA5;--acbg:#04342C;--on:#04342C;--warn:#FAC775;--warnbg:#412402;--ok:#C0DD97;--okbg:#173404;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--ac);color:var(--on);display:grid;place-items:center;font-weight:600;font-size:18px}
+h1{font-size:22px;margin:0;font-weight:600;line-height:1.2}
+.sub{color:var(--muted);font-size:14px;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+h2{font-size:18px;margin:0 0 4px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:1px solid var(--line);background:transparent;color:var(--text);padding:6px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acbg);border-color:var(--ac);color:var(--ac)}
+.mic{width:80px;height:80px;border-radius:50%;border:0;background:var(--ac);color:var(--on);cursor:pointer;display:grid;place-items:center;margin:14px auto 6px}
+.cap{text-align:center;font-size:14px;color:var(--muted);margin:0 0 12px}
+.bub{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px;min-height:42px;margin-bottom:14px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
+input[type=number],input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;margin:8px 0;color:var(--text)}
+.ck input{width:18px;height:18px;accent-color:var(--ac)}
+.btn{width:100%;padding:12px;border-radius:12px;border:0;background:var(--ac);color:var(--on);font:inherit;font-weight:600;cursor:pointer;margin-top:12px}
+.btn.alt{background:transparent;color:var(--text);border:1px solid var(--line)}
+.metric{background:var(--bg);border-radius:12px;padding:12px 14px;margin:10px 0 14px}
+.metric b{font-size:26px;font-weight:600}
+.sc{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bd{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--okbg);color:var(--ok);white-space:nowrap}
+.sc p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+details{margin-top:8px;font-size:14px}summary{cursor:pointer;color:var(--ac)}
+ul{margin:6px 0 0;padding-left:20px;color:var(--muted)}
+.res{padding:12px 14px;border-radius:12px;font-size:14px;margin-top:12px}
+.bad{background:var(--warnbg);color:var(--warn)}.good{background:var(--okbg);color:var(--ok)}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+[hidden]{display:none!important}
+@media (max-width:420px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<div class="wrap">
+<header><div class="logo" aria-hidden="true">B</div><div><h1>BenefitBridge</h1><p class="sub">Find and claim the benefits you’re owed</p></div></header>
+
+<section class="card" aria-labelledby="s1">
+<h2 id="s1">Step 1: Tell us about yourself</h2>
+<p class="sub" id="prompt">Tell us about yourself</p>
+<div class="chips" id="langs" role="group" aria-label="Language">
+<button class="chip" aria-pressed="true" data-l="English">English</button>
+<button class="chip" aria-pressed="false" data-l="Hindi">Hindi</button>
+<button class="chip" aria-pressed="false" data-l="Kannada">Kannada</button>
+<button class="chip" aria-pressed="false" data-l="Tamil">Tamil</button></div>
+<button class="mic" id="mic" aria-label="Tap to speak (demo)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+<p class="cap">Tap and speak (demo fills sample answers)</p>
+<div class="bub" id="bub">Your words will appear here.</div>
+<div class="grid">
+<div><label for="age">Age</label><input type="number" id="age" min="0" max="110" value="58"></div>
+<div><label for="inc">Yearly household income (₹)</label><input type="number" id="inc" min="0" step="1000" value="60000"></div></div>
+<div style="margin-top:8px">
+<label class="ck"><input type="checkbox" id="widow" checked>I am a widow</label>
+<label class="ck"><input type="checkbox" id="dis">Someone in my family has a disability</label>
+<label class="ck"><input type="checkbox" id="kid">A child in my family is studying</label>
+<label class="ck"><input type="checkbox" id="home">We don’t have a pucca house</label></div>
+<button class="btn" id="go">Find my schemes</button>
+</section>
+
+<section class="card" id="out" hidden aria-labelledby="s2">
+<h2 id="s2">Step 2: Your matches</h2>
+<div class="metric"><span class="sub">Estimated recurring benefit</span><br><b id="tot">₹0</b> <span class="sub">per year</span></div>
+<div id="list"></div>
+<p class="note">Sample rules for demonstration only. Check official scheme guidelines.</p>
+</section>
+
+<section class="card" id="docs" hidden aria-labelledby="s3">
+<h2 id="s3">Step 3: Check your documents</h2>
+<p class="sub">Small spelling differences are a common reason for rejection.</p>
+<div class="grid" style="margin-top:10px">
+<div><label for="n1">Name on Aadhaar</label><input type="text" id="n1" value="Lakshmi Devi"></div>
+<div><label for="n2">Name on bank passbook</label><input type="text" id="n2" value="Laxmi Devi"></div></div>
+<button class="btn alt" id="chk">Check documents</button>
+<div id="dres" class="res" hidden></div>
+<button class="btn alt" id="help">Find nearest help center</button>
+<div id="hres" class="res good" hidden>Ask at your panchayat office or nearest common service center. A volunteer can submit the forms with you.</div>
+</section>
+</div>
+<script>
+var G={English:"Tell us about yourself",Hindi:"अपने बारे में बताइए",Kannada:"ನಿಮ್ಮ ಬಗ್ಗೆ ಹೇಳಿ",Tamil:"உங்களைப் பற்றி சொல்லுங்கள்"};
+var S=[
+{n:"Widow pension",v:"₹1,200 per month",y:14400,w:"Widow, 40 or older, low household income",d:["Husband’s death certificate","Aadhaar card","Bank passbook"],ok:function(f){return f.widow&&f.age>=40&&f.inc<=120000}},
+{n:"Old age pension",v:"₹1,500 per month",y:18000,w:"Age 60 or older, low household income",d:["Age proof","Aadhaar card","Bank passbook"],ok:function(f){return f.age>=60&&f.inc<=100000}},
+{n:"Ration card (PDS)",v:"Subsidised grain",y:0,w:"Household income under the limit",d:["Aadhaar of all members","Address proof","Income certificate"],ok:function(f){return f.inc<=150000}},
+{n:"Disability pension",v:"₹1,500 per month",y:18000,w:"Disability in family, low income",d:["Disability certificate","Aadhaar card","Bank passbook"],ok:function(f){return f.dis&&f.inc<=150000}},
+{n:"Student scholarship",v:"₹12,000 per year",y:12000,w:"Studying child, income under the limit",d:["School certificate","Income certificate","Bank passbook"],ok:function(f){return f.kid&&f.inc<=250000}},
+{n:"Housing aid",v:"One-time support",y:0,w:"No pucca house, low income",d:["Land or address proof","Aadhaar card","Income certificate"],ok:function(f){return f.home&&f.inc<=300000}}];
+var $=function(i){return document.getElementById(i)};
+document.querySelectorAll("#langs .chip").forEach(function(b){b.onclick=function(){
+document.querySelectorAll("#langs .chip").forEach(function(x){x.setAttribute("aria-pressed","false")});
+b.setAttribute("aria-pressed","true");$("prompt").textContent=G[b.dataset.l]}});
+$("mic").onclick=function(){$("bub").textContent="I’m 58, a widow, and our household income is low.";$("age").value=58;$("inc").value=60000;$("widow").checked=true};
+$("go").onclick=function(){
+var f={age:+$("age").value||0,inc:+$("inc").value||0,widow:$("widow").checked,dis:$("dis").checked,kid:$("kid").checked,home:$("home").checked};
+var m=S.filter(function(s){return s.ok(f)}),t=0,h="";
+m.forEach(function(s){t+=s.y;h+='<div class="sc"><div class="top"><strong>'+s.n+'</strong><span class="bd">Likely eligible</span></div><p>'+s.v+'</p><p>'+s.w+'</p><details><summary>What you’ll need</summary><ul>'+s.d.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul></details></div>"});
+if(!m.length)h='<p class="sub">No matches with these answers. Try changing income or family details, or ask a volunteer for help.</p>';
+$("list").innerHTML=h;$("tot").textContent="₹"+t.toLocaleString("en-IN");
+$("out").hidden=false;$("docs").hidden=false;$("out").scrollIntoView({behavior:"smooth"})};
+$("chk").onclick=function(){
+var a=$("n1").value.trim().toLowerCase().replace(/\s+/g," "),b=$("n2").value.trim().toLowerCase().replace(/\s+/g," "),r=$("dres");
+r.hidden=false;
+if(!a||!b){r.className="res bad";r.textContent="Enter both names to compare."}
+else if(a===b){r.className="res good";r.textContent="Names match. You’re ready to apply."}
+else{r.className="res bad";r.textContent="Names differ. Get the spelling corrected on one document before you apply, or attach an affidavit of name."}};
+$("help").onclick=function(){$("hres").hidden=false};
+</script></body></html>
